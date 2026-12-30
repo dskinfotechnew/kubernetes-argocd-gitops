@@ -1,0 +1,59 @@
+deployment:
+  enabled: true
+  kind: Deployment
+  replicas: 1
+
+service:
+  enabled: true
+  spec:
+    type: NodePort
+
+ports:
+  web:
+    port: 8000
+    exposedPort: 80
+    nodePort: 30080
+    expose:
+      default: true
+
+  websecure:
+    port: 8443
+    exposedPort: 443
+    nodePort: 32274
+    expose:
+      default: true
+
+providers:
+  kubernetesIngress:
+    enabled: true
+
+  kubernetesCRD:
+    enabled: true
+
+  kubernetesGateway:
+    enabled: true
+
+    # Watch Gateway resources across namespaces
+    namespaces: []
+
+gateway:
+  enabled: true
+  listeners:
+    web:
+      port: 8000
+      protocol: HTTP
+      namespacePolicy:
+        from: All
+
+gatewayClass:
+  enabled: true
+  name: traefik
+
+ingressClass:
+  enabled: true
+  isDefaultClass: true
+  name: traefik
+
+rbac:
+  enabled: true
+  namespaced: false
